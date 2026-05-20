@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baker & Sons Plumbing | Chicago IL</title>
+
+    <!-- Plumbing Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230EA5E9'/><rect x='18' y='44' width='64' height='12' rx='6' fill='white'/><rect x='44' y='18' width='12' height='64' rx='6' fill='white'/><circle cx='50' cy='50' r='10' fill='%230EA5E9'/><circle cx='50' cy='50' r='6' fill='white'/></svg>">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Lexend:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --dark: #0F172A;
+            --red: #DC2626;
+            --teal: #0EA5E9;
+            --bg: #F8FAFC;
+            --white: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3, .logo-brand { font-family: 'Lexend', sans-serif; }
+        body { background: var(--bg); color: #334155; scroll-behavior: smooth; }
+
+        /* ── TOP RIBBON ── */
+        .ribbon {
+            background: #000;
+            color: #E2E8F0;
+            padding: 10px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+        .ribbon a { color: #fff; text-decoration: none; border-bottom: 1px dashed var(--teal); }
+
+        /* ── HEADER ── */
+        header {
+            background: rgba(255,255,255,0.97);
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+        }
+        .logo-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--dark);
+            text-decoration: none;
+        }
+        .logo-icon {
+            background: var(--dark);
+            color: white;
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+        }
+        .logo-brand span { color: var(--teal); }
+
+        nav { display: flex; gap: 30px; }
+        nav a { text-decoration: none; color: #475569; font-weight: 700; font-size: 0.95rem; }
+        nav a:hover { color: var(--teal); }
+
+        .btn-call {
+            background: var(--red);
+            color: white;
+            padding: 11px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            padding: 90px 6% 80px;
+            background: var(--white);
+            text-align: center;
+        }
+        .hero-badge {
+            background: rgba(14,165,233,0.1);
+            color: #0369A1;
+            padding: 7px 18px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: #475569;
+            max-width: 750px;
+            margin: 0 auto 35px;
+            line-height: 1.7;
+        }
+        .btn-primary {
+            background: var(--dark);
+            color: white;
+            padding: 16px 34px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1rem;
+        }
+        .btn-primary:hover { background: #1e293b; }
+
+        /* ── ABOUT ── */
+        .about-section {
+            padding: 90px 6%;
+            background: var(--white);
+            border-top: 1px solid #E2E8F0;
+        }
+        .about-inner {
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        .about-left { flex: 1; min-width: 300px; }
+        .about-right { flex: 1; min-width: 300px; }
+
+        .about-badge {
+            background: rgba(14,165,233,0.1);
+            color: #0369A1;
+            padding: 7px 16px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 0.83rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        .about-left h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .about-lead {
+            font-size: 1.05rem;
+            color: #334155;
+            line-height: 1.8;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+        .about-left p {
+            color: #64748B;
+            line-height: 1.8;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 35px;
+        }
+        .stat {
+            background: var(--bg);
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 18px 12px;
+            text-align: center;
+        }
+        .stat h3 {
+            font-size: 1.8rem;
+            color: var(--teal);
+            font-family: 'Lexend', sans-serif;
+            margin-bottom: 4px;
+        }
+        .stat p { font-size: 0.78rem; color: #64748B; font-weight: 600; margin: 0; }
+
+        .about-img-wrap {
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 40px rgba(15,23,42,0.1);
+        }
+        .about-img-wrap img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+        .about-highlights { display: flex; flex-direction: column; gap: 14px; }
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--bg);
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .highlight-item i {
+            color: var(--teal);
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .highlight-item strong {
+            display: block;
+            color: var(--dark);
+            font-size: 0.92rem;
+        }
+        .highlight-item span {
+            font-size: 0.82rem;
+            color: #64748B;
+        }
+
+        @media (max-width: 768px) {
+            .about-stats { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* ── SERVICES ── */
+        .services {
+            padding: 90px 6%;
+            background: var(--bg);
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+        .section-title h2 {
+            font-size: 2.3rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        .section-title p { color: #64748B; font-size: 1rem; }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: var(--white);
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(15,23,42,0.1); }
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            display: block;
+        }
+        .card-icon {
+            width: 40px; height: 40px;
+            background: rgba(14,165,233,0.08);
+            color: var(--teal);
+            border-radius: 10px;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        .card h3 { font-size: 1.2rem; color: var(--dark); margin-bottom: 10px; }
+        .card p { color: #64748B; font-size: 0.93rem; line-height: 1.6; }
+        .card-footer {
+            border-top: 1px solid #F1F5F9;
+            padding-top: 14px;
+            margin-top: 18px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            color: #94A3B8;
+        }
+
+        /* ── CONTACT + MAP ── */
+        .contact-section {
+            display: flex;
+            flex-wrap: wrap;
+            background: var(--white);
+            border-top: 1px solid #E2E8F0;
+        }
+        .form-panel {
+            flex: 1;
+            min-width: 300px;
+            padding: 60px 5%;
+        }
+        .form-panel h2 { font-size: 2rem; color: var(--dark); margin-bottom: 8px; }
+        .form-panel p { color: #64748B; margin-bottom: 30px; font-size: 0.95rem; }
+
+        .input-group { margin-bottom: 18px; }
+        .input-group label { display: block; font-size: 0.83rem; font-weight: 700; color: #475569; margin-bottom: 7px; }
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            background: #F8FAFC;
+            font-size: 0.95rem;
+            color: #334155;
+            outline: none;
+            transition: border 0.2s;
+        }
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus { border-color: var(--teal); }
+        .input-group textarea { resize: vertical; }
+
+        .btn-submit {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+        .btn-submit:hover { background: #1e293b; }
+        .btn-submit:disabled { background: #94A3B8; cursor: not-allowed; }
+
+        #formMsg {
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.93rem;
+            text-align: center;
+        }
+
+        .map-panel {
+            flex: 1;
+            min-width: 300px;
+            min-height: 450px;
+            background: #E2E8F0;
+        }
+        .map-panel iframe { width: 100%; height: 100%; border: 0; min-height: 450px; }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #090D16;
+            color: #94A3B8;
+            padding: 55px 6% 25px;
+        }
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+            max-width: 1100px;
+            margin: 0 auto 35px;
+        }
+        .footer-col h4 { color: white; margin-bottom: 12px; font-size: 1rem; }
+        .footer-col p { font-size: 0.9rem; line-height: 1.8; }
+        .footer-col a { color: var(--teal); text-decoration: none; }
+        .social-links { display: flex; gap: 12px; margin-top: 15px; }
+        .social-links a {
+            width: 40px; height: 40px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        .social-links a:hover { transform: translateY(-3px); opacity: 0.85; }
+        .social-fb   { background: #1877F2; color: white; }
+        .social-ig   { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: white; }
+        .social-yelp { background: #D32323; color: white; }
+        .social-gmap { background: #4285F4; color: white; }
+        .footer-bottom {
+            border-top: 1px solid #1E293B;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* ── CONTACT POPUP ── */
+        .contact-popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+        }
+        .contact-popup-overlay.open { display: flex; }
+        .contact-popup {
+            background: white;
+            border-radius: 20px;
+            padding: 35px 30px;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.3);
+            animation: popIn 0.25s ease;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.85); opacity: 0; }
+            to   { transform: scale(1);    opacity: 1; }
+        }
+        .contact-popup h3 {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 6px;
+            font-family: 'Lexend', sans-serif;
+        }
+        .contact-popup p {
+            color: #64748B;
+            font-size: 0.88rem;
+            margin-bottom: 22px;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .contact-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 18px 12px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: transform 0.15s, box-shadow 0.15s;
+            cursor: pointer;
+            border: none;
+        }
+        .contact-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+        .contact-btn i { font-size: 1.6rem; }
+        .cb-phone    { background: #0F172A; color: white; }
+        .cb-whatsapp { background: #25D366; color: white; }
+        .cb-email    { background: #EA4335; color: white; }
+        .cb-map      { background: #4285F4; color: white; }
+        .popup-close-btn {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            background: #F8FAFC;
+            color: #64748B;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .popup-close-btn:hover { background: #E2E8F0; }
+
+        /* ── FLOATING ADMIN BUTTON ── */
+        .fab-admin {
+            position: fixed;
+            bottom: 30px;
+            right: 25px;
+            width: 58px; height: 58px;
+            background: var(--dark);
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(15,23,42,0.35);
+            z-index: 9999;
+            transition: transform 0.2s, background 0.2s;
+            text-decoration: none;
+        }
+        .fab-admin:hover { transform: scale(1.1); background: #1e293b; }
+        .fab-badge {
+            position: absolute;
+            top: -4px; right: -4px;
+            background: var(--red);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 800;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            border: 2px solid white;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%   { box-shadow: 0 0 0 0 rgba(220,38,38,0.5); }
+            70%  { box-shadow: 0 0 0 8px rgba(220,38,38,0); }
+            100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+        }
+
+        /* ── ADMIN PANEL ── */
+        .admin-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+        .admin-overlay.open { display: flex; }
+        .admin-box {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+        }
+        .admin-header {
+            background: var(--dark);
+            color: white;
+            padding: 18px 24px;
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .admin-header h3 { font-size: 1.1rem; }
+        .admin-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .admin-body { padding: 20px 24px; }
+        .order-item {
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+        .order-item strong { color: var(--dark); font-size: 1rem; }
+        .order-item .order-meta { color: #64748B; margin-top: 4px; line-height: 1.7; }
+        .order-item .order-time { font-size: 0.78rem; color: #94A3B8; margin-top: 6px; }
+        .badge-new {
+            background: #FEF3C7; color: #92400E;
+            font-size: 0.72rem; font-weight: 700;
+            padding: 2px 8px; border-radius: 50px;
+            margin-left: 8px;
+        }
+        .no-orders { text-align: center; padding: 40px; color: #94A3B8; font-size: 0.95rem; }
+        .clear-btn {
+            background: #FEE2E2; color: #991B1B;
+            border: none; padding: 8px 16px;
+            border-radius: 6px; font-weight: 700;
+            cursor: pointer; font-size: 0.85rem;
+            margin-top: 10px; width: 100%;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            nav { display: none; }
+            .ribbon { flex-direction: column; gap: 6px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP RIBBON -->
+    <div class="ribbon">
+        <span><i class="fa-solid fa-triangle-exclamation"></i>&nbsp; 24/7 Emergency Service Active</span>
+        <span>Call Now: <span style="color:#fff; border-bottom:1px dashed var(--teal); cursor:default;">(312) 543-4197</span></span>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <a href="#" class="logo-brand">
+            <div class="logo-icon"><i class="fa-solid fa-wrench"></i></div>
+            <div>Baker &amp; Sons<span> Plumbing</span></div>
+        </a>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <a href="#" onclick="openContactPopup(); return false;" class="btn-call"><i class="fa-solid fa-phone"></i> Call Now</a>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge"><i class="fa-solid fa-shield-halved"></i>&nbsp; Chicago Cook County Licensed</div>
+        <h1>Baker &amp; Sons Plumbing</h1>
+        <p>Professional plumbing solutions in Chicago, IL. From heavy-duty mainline cleaning to emergency diagnostics — we handle it all, fast.</p>
+        <a href="#" onclick="openContactPopup(); return false;" class="btn-primary"><i class="fa-solid fa-phone"></i>&nbsp; Emergency Dispatch</a>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <div class="about-inner">
+            <div class="about-left">
+                <div class="about-badge"><i class="fa-solid fa-award"></i>&nbsp; Trusted Since 1998</div>
+                <h2>Chicago's Most Reliable Plumbing Experts</h2>
+                <p class="about-lead">Baker & Sons Plumbing has been serving the Chicago, IL community for over 25 years. We are a family-owned and operated business built on trust, quality craftsmanship, and a commitment to getting the job done right — the first time.</p>
+                <p>From routine maintenance to complex emergency repairs, our licensed and insured plumbers bring decades of hands-on experience to every job. We serve residential homes, commercial properties, and industrial facilities across Chicago and Cook County.</p>
+                <p>We understand that plumbing problems don't wait for business hours. That's why our team is available <strong>24 hours a day, 7 days a week</strong> for emergency calls. Whether it's a burst pipe at 2 AM or a water heater failure on a Sunday, Baker & Sons is always just one call away.</p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <h3>25+</h3>
+                        <p>Years in Business</p>
+                    </div>
+                    <div class="stat">
+                        <h3>5,000+</h3>
+                        <p>Jobs Completed</p>
+                    </div>
+                    <div class="stat">
+                        <h3>24/7</h3>
+                        <p>Emergency Service</p>
+                    </div>
+                    <div class="stat">
+                        <h3>100%</h3>
+                        <p>Licensed & Insured</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-right">
+                <div class="about-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=700&q=80" alt="Professional Plumber at Work">
+                </div>
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <i class="fa-solid fa-certificate"></i>
+                        <div>
+                            <strong>Cook County Licensed</strong>
+                            <span>Fully licensed & certified plumbers</span>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <div>
+                            <strong>Fully Insured</strong>
+                            <span>Complete liability coverage on all jobs</span>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <strong>Fast Response</strong>
+                            <span>On-site within 30 minutes for emergencies</span>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                        <div>
+                            <strong>Upfront Pricing</strong>
+                            <span>No hidden fees — honest flat-rate quotes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>Our Services</h2>
+            <p>Trusted by Chicago homeowners and businesses</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div>
+                    <img class="card-img" src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&q=80" alt="Water Heater Service" loading="lazy">
+                    <div class="card-icon"><i class="fa-solid fa-fire-burner"></i></div>
+                    <h3>Water Heater Service</h3>
+                    <p>Installation and repair for tankless systems and commercial boilers.</p>
+                </div>
+                <div class="card-footer"><span>✔ Verified</span><span>Industrial</span></div>
+            </div>
+            <div class="card">
+                <div>
+                    <img class="card-img" src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80" alt="Emergency Leak Repair" loading="lazy">
+                    <div class="card-icon"><i class="fa-solid fa-pipe-valve"></i></div>
+                    <h3>Emergency Leak Repair</h3>
+                    <p>Advanced leak diagnostics to locate and fix broken lines quickly.</p>
+                </div>
+                <div class="card-footer"><span>⚡ &lt; 30 Min</span><span>Urgent</span></div>
+            </div>
+            <div class="card">
+                <div>
+                    <img class="card-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Hydro Jetting" loading="lazy">
+                    <div class="card-icon"><i class="fa-solid fa-bore-hole"></i></div>
+                    <h3>Mainline Hydro-Jetting</h3>
+                    <p>Clearing tough blockages using safe, high-velocity water systems.</p>
+                </div>
+                <div class="card-footer"><span>🌿 Eco-Friendly</span><span>Advanced</span></div>
+            </div>
+            <div class="card">
+                <div>
+                    <img class="card-img" src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=600&q=80" alt="Drain Cleaning" loading="lazy">
+                    <div class="card-icon"><i class="fa-solid fa-toilet"></i></div>
+                    <h3>Drain Cleaning</h3>
+                    <p>Complete drain cleaning for kitchens, bathrooms, and commercial spaces.</p>
+                </div>
+                <div class="card-footer"><span>✔ Same Day</span><span>All Types</span></div>
+            </div>
+            <div class="card">
+                <div>
+                    <img class="card-img" src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&q=80&crop=entropy&fit=crop&h=300&w=600" alt="Faucet Repair" loading="lazy">
+                    <div class="card-icon"><i class="fa-solid fa-faucet-drip"></i></div>
+                    <h3>Faucet &amp; Fixture Repair</h3>
+                    <p>Fix leaky faucets, running toilets, and broken fixtures fast.</p>
+                </div>
+                <div class="card-footer"><span>✔ Affordable</span><span>Residential</span></div>
+            </div>
+            <div class="card">
+                <div>
+                    <img class="card-img" src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80&crop=entropy&fit=crop&h=300&w=600" alt="Sewer Line" loading="lazy">
+                    <div class="card-icon"><i class="fa-solid fa-house-flood-water"></i></div>
+                    <h3>Sewer Line Service</h3>
+                    <p>Camera inspection and full sewer line repair or replacement.</p>
+                </div>
+                <div class="card-footer"><span>✔ Licensed</span><span>Commercial</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT + MAP -->
+    <section class="contact-section" id="contact">
+        <div class="form-panel">
+            <h2>Book a Service</h2>
+            <p>Fill the form and we'll call you back shortly.</p>
+            <form id="bookingForm">
+                <div class="input-group">
+                    <label>Your Name</label>
+                    <input type="text" id="userName" required placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="userPhone" required placeholder="(312) 000-0000">
+                </div>
+                <div class="input-group">
+                    <label>Select Service</label>
+                    <select id="userService" required>
+                        <option value="">-- Select a Service --</option>
+                        <option>Water Heater Service</option>
+                        <option>Emergency Leak Repair</option>
+                        <option>Mainline Hydro-Jetting</option>
+                        <option>Drain Cleaning</option>
+                        <option>Faucet &amp; Fixture Repair</option>
+                        <option>Sewer Line Service</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Message (Optional)</label>
+                    <textarea id="userMessage" rows="3" placeholder="Describe your issue..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <i class="fa-solid fa-paper-plane"></i>&nbsp; Submit Request
+                </button>
+                <div id="formMsg"></div>
+            </form>
+        </div>
+
+        <div class="map-panel">
+            <iframe
+                src="https://maps.google.com/maps?q=1961%20W%20Pershing%20Rd,%20Chicago,%20IL%2060609&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4><i class="fa-solid fa-wrench"></i> Baker &amp; Sons Plumbing</h4>
+                <p>Premium plumbing craftsmanship<br>in Chicago, IL since 1998.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>
+                    <i class="fa-solid fa-location-dot"></i> 1961 W Pershing Rd, Chicago, IL 60609<br>
+                    <i class="fa-solid fa-phone"></i> (312) 543-4197<br>
+                    <i class="fa-solid fa-envelope"></i> serviceplumbing139@gmail.com
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Hours</h4>
+                <p>
+                    Mon – Fri: 7:00 AM – 7:00 PM<br>
+                    Saturday: 8:00 AM – 5:00 PM<br>
+                    Emergency: <span style="color:#0EA5E9; font-weight:700;">24/7</span>
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <p style="font-size:0.85rem; color:#64748B;">Baker &amp; Sons Plumbing<br>Chicago, IL</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/search/top?q=Baker%20Sons%20Plumbing%20Chicago" target="_blank" class="social-fb" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/explore/tags/bakerplumbing/" target="_blank" class="social-ig" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.yelp.com/search?find_desc=Baker+Sons+Plumbing&find_loc=Chicago%2C+IL" target="_blank" class="social-yelp" title="Yelp"><i class="fa-brands fa-yelp"></i></a>
+                    <a href="https://maps.google.com/maps?q=1961+W+Pershing+Rd,+Chicago,+IL+60609" target="_blank" class="social-gmap" title="Google Maps"><i class="fa-brands fa-google"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Baker &amp; Sons Plumbing. All Rights Reserved. | Chicago, IL</p>
+        </div>
+    </footer>
+
+    <!-- CONTACT POPUP -->
+    <div class="contact-popup-overlay" id="contactPopup">
+        <div class="contact-popup">
+            <h3>Contact Baker &amp; Sons</h3>
+            <p>Choose how you'd like to reach us — we're available 24/7.</p>
+            <div class="contact-grid">
+                <a href="tel:+13125434197" class="contact-btn cb-phone">
+                    <i class="fa-solid fa-phone"></i>
+                    Call Us
+                </a>
+                <a href="https://wa.me/13125434197" target="_blank" class="contact-btn cb-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    WhatsApp
+                </a>
+                <a href="mailto:serviceplumbing139@gmail.com" class="contact-btn cb-email">
+                    <i class="fa-solid fa-envelope"></i>
+                    Email Us
+                </a>
+                <a href="https://maps.google.com/maps?q=1961+W+Pershing+Rd,+Chicago,+IL+60609" target="_blank" class="contact-btn cb-map">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Directions
+                </a>
+            </div>
+            <button class="popup-close-btn" onclick="closeContactPopup()">✕ Close</button>
+        </div>
+    </div>
+
+    <!-- FLOATING ADMIN BUTTON -->
+    <div class="fab-admin" onclick="openAdmin()" title="View Orders">
+        <i class="fa-solid fa-clipboard-list"></i>
+        <span class="fab-badge" id="orderBadge">0</span>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div class="admin-overlay" id="adminOverlay">
+        <div class="admin-box">
+            <div class="admin-header">
+                <h3><i class="fa-solid fa-clipboard-list"></i> Orders — Baker &amp; Sons</h3>
+                <button class="admin-close" onclick="closeAdmin()">✕</button>
+            </div>
+            <div class="admin-body" id="adminBody">
+                <div class="no-orders">No orders yet.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ── Contact Popup ──
+        function openContactPopup() {
+            document.getElementById('contactPopup').classList.add('open');
+        }
+        function closeContactPopup() {
+            document.getElementById('contactPopup').classList.remove('open');
+        }
+        document.getElementById('contactPopup').addEventListener('click', function(e) {
+            if (e.target === this) closeContactPopup();
+        });
+
+        // ── Orders stored in localStorage ──
+        let orders = JSON.parse(localStorage.getItem('bsOrders') || '[]');
+
+        function saveOrders() {
+            localStorage.setItem('bsOrders', JSON.stringify(orders));
+        }
+
+        function updateBadge() {
+            const badge = document.getElementById('orderBadge');
+            badge.textContent = orders.length;
+            badge.style.display = orders.length > 0 ? 'flex' : 'none';
+        }
+
+        function renderAdmin() {
+            const body = document.getElementById('adminBody');
+            if (orders.length === 0) {
+                body.innerHTML = '<div class="no-orders"><i class="fa-solid fa-inbox" style="font-size:2rem;display:block;margin-bottom:10px;"></i>No orders yet.</div>';
+                return;
+            }
+            body.innerHTML = orders.slice().reverse().map((o, i) => `
+                <div class="order-item">
+                    <strong>${o.name}</strong><span class="badge-new">NEW</span>
+                    <div class="order-meta">
+                        📞 ${o.phone}<br>
+                        🔧 ${o.service}<br>
+                        ${o.message ? '💬 ' + o.message : ''}
+                    </div>
+                    <div class="order-time">⏰ ${o.time}</div>
+                </div>
+            `).join('') + `<button class="clear-btn" onclick="clearOrders()">🗑 Clear All Orders</button>`;
+        }
+
+        function openAdmin() {
+            renderAdmin();
+            document.getElementById('adminOverlay').classList.add('open');
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminOverlay').classList.remove('open');
+        }
+
+        function clearOrders() {
+            if (!confirm('Sab orders delete karna chahte ho?')) return;
+            orders = [];
+            saveOrders();
+            updateBadge();
+            renderAdmin();
+        }
+
+        // Close on overlay click
+        document.getElementById('adminOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeAdmin();
+        });
+
+        // ── Form Submit ──
+        document.getElementById("bookingForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const name    = document.getElementById("userName").value.trim();
+            const phone   = document.getElementById("userPhone").value.trim();
+            const service = document.getElementById("userService").value;
+            const message = document.getElementById("userMessage").value.trim();
+
+            if (!service) {
+                showMsg("Please select a service.", false);
+                return;
+            }
+
+            // Save order
+            orders.push({
+                name, phone, service, message,
+                time: new Date().toLocaleString('en-US')
+            });
+            saveOrders();
+            updateBadge();
+
+            showMsg("✅ Request received! We will call you at " + phone + " shortly.", true);
+            this.reset();
+        });
+
+        function showMsg(text, success) {
+            const msgBox = document.getElementById("formMsg");
+            msgBox.style.display    = "block";
+            msgBox.style.background = success ? "#D1FAE5" : "#FEE2E2";
+            msgBox.style.color      = success ? "#065F46" : "#991B1B";
+            msgBox.textContent = text;
+        }
+
+        // Init badge on load
+        updateBadge();
+    </script>
+
+</body>
+</html>
